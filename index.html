@@ -28,8 +28,8 @@
       #app.ready { visibility: visible; }
     </style>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231a120c'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' fill='%23d4a24a'%3E将%3C/text%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-CSr7sOmg.js?v=1798629618265"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D8kUSGka.css?v=1798629618265">
+    <script type="module" crossorigin src="./assets/index-Bc2iNjzC.js?v=1798630433355"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CdKhLM_Y.css?v=1798630433355">
   </head>
   <body>
     <div id="app">
@@ -41,8 +41,8 @@
           </div>
           <div class="res-pill"><i class="res-ico res-card" aria-hidden="true">卡</i><span>星级卡</span><b id="meta-cards">0</b></div>
           <div class="audio-toggles" role="group" aria-label="声音">
-            <button class="audio-toggle" data-audio="bgm" type="button" aria-pressed="true">乐</button>
-            <button class="audio-toggle" data-audio="sfx" type="button" aria-pressed="true">音</button>
+            <button class="audio-toggle" data-audio="bgm" type="button" aria-pressed="true" aria-label="音乐"></button>
+            <button class="audio-toggle" data-audio="sfx" type="button" aria-pressed="true" aria-label="音效"></button>
           </div>
         </header>
         <header class="battle-bar hidden" id="battle-bar">
@@ -119,7 +119,6 @@
           </div>
           <div class="summon-row">
             <div class="summon-wrap">
-              <b id="summon-short" class="summon-short hidden"></b>
               <button id="btn-summon" class="dock-btn summon-dock" type="button">
                 <span>召唤</span>
                 <small id="dock-summon-cost">16</small>
@@ -149,8 +148,8 @@
             <div id="pause-perks" class="perk-owned"></div>
             <p class="pause-label">设置</p>
             <div class="audio-toggles pause-audio" role="group" aria-label="声音设置">
-              <button class="audio-toggle" data-audio="bgm" type="button" aria-pressed="true">乐</button>
-              <button class="audio-toggle" data-audio="sfx" type="button" aria-pressed="true">音</button>
+              <button class="audio-toggle" data-audio="bgm" type="button" aria-pressed="true" aria-label="音乐"></button>
+              <button class="audio-toggle" data-audio="sfx" type="button" aria-pressed="true" aria-label="音效"></button>
             </div>
             <button id="btn-resume" class="btn btn-primary" type="button">继续作战</button>
             <button id="btn-quit" class="btn" type="button">返回营寨</button>
@@ -197,7 +196,7 @@
             <p id="result-text"></p>
             <div id="result-star-chests" class="result-star-chests hidden"></div>
             <button id="btn-double" class="btn btn-gold hidden" type="button">🎬 看视频双倍钻石</button>
-            <button id="btn-revive" class="btn btn-gold hidden" type="button">看广告清屏回血复活</button>
+            <button id="btn-revive" class="btn btn-gold hidden" type="button">看广告复活</button>
             <button id="btn-replay" class="btn btn-primary" type="button">再战此关</button>
             <button id="btn-next" class="btn" type="button">下一关</button>
             <button id="btn-home" class="btn" type="button">返回营寨</button>
@@ -207,6 +206,7 @@
               <p id="defeat-tip" class="defeat-tip">将士星级不足，升星后更容易守住！</p>
               <button id="btn-upgrade-retry" class="btn btn-primary defeat-primary" type="button">强化英雄再战</button>
               <button id="btn-defeat-cards" class="btn btn-gold" type="button">看视频领星卡</button>
+              <button id="btn-defeat-revive" class="btn btn-gold hidden" type="button">看广告复活</button>
               <button id="btn-defeat-retry" class="btn" type="button">直接重试</button>
               <button id="btn-defeat-home" class="btn" type="button">返回</button>
             </div>
@@ -217,7 +217,10 @@
       <div id="prep-modal" class="modal hidden">
         <div class="modal-card">
           <h2 id="prep-title">出战</h2>
+          <img id="prep-boss" class="prep-boss hidden" alt="" />
+          <p id="prep-meta" class="prep-meta"></p>
           <p id="prep-text"></p>
+          <div id="prep-star-chest" class="prep-star-chest"></div>
           <button id="btn-fight" class="btn btn-primary" type="button">直接出战</button>
           <button id="btn-prep-cancel" class="btn" type="button">返回</button>
         </div>
