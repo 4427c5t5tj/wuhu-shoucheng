@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#4f7dff" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>五虎守城</title>
+    <style>
+      html, body { margin: 0; background: #7ed4ff; }
+      #app { visibility: hidden; }
+      #app.ready { visibility: visible; }
+    </style>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231a120c'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' fill='%23d4a24a'%3E将%3C/text%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-ByowG7TB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-jNidnG7j.css">
+  </head>
+  <body>
+    <div id="app">
+      <section id="hub-screen" class="screen">
+        <header class="meta-bar" id="meta-bar">
+          <div class="diamond-cluster">
+            <div class="res-pill"><i class="res-ico res-diamond" aria-hidden="true">💎</i><span>钻石</span><b id="meta-gold">0</b></div>
+            <button class="diamond-ad" data-ad-diamond type="button">+ 领钻石</button>
+          </div>
+          <div class="res-pill"><i class="res-ico res-card" aria-hidden="true">卡</i><span>星级卡</span><b id="meta-cards">0</b></div>
+          <div class="audio-toggles" role="group" aria-label="声音">
+            <button class="audio-toggle" data-audio="bgm" type="button" aria-pressed="true">乐</button>
+            <button class="audio-toggle" data-audio="sfx" type="button" aria-pressed="true">音</button>
+          </div>
+        </header>
+        <header class="battle-bar hidden" id="battle-bar">
+          <div class="battle-gold res-pill"><i class="res-ico res-diamond" aria-hidden="true">💎</i><span>钻石</span><b id="battle-gold">0</b></div>
+          <div class="battle-power res-pill"><i class="res-ico res-power" aria-hidden="true">战</i><span>总战力</span><b id="battle-power">0</b></div>
+          <button class="battle-chest" data-hero-chest type="button">
+            <strong>看视频开高阶将士卡箱</strong>
+            <span id="battle-pity">再开 5 次必得未拥有新将士</span>
+          </button>
+        </header>
+        <div id="hub-body" class="hub-body"></div>
+        <button id="btn-float-retry" class="float-retry hidden" type="button">再战第1关</button>
+        <nav class="tabbar" aria-label="主界面导航">
+          <button class="tab" data-tab="heroes" type="button">将士</button>
+          <button class="tab" data-tab="dungeon" type="button">副本</button>
+        </nav>
+      </section>
+
+      <div id="dungeon-sheet" class="modal hidden">
+        <div class="modal-card ribbon-green dungeon-card">
+          <h2>副本</h2>
+          <p>钻石粮仓、升星秘境、名将试炼。每座副本共100层，每10层可领阶梯通关大宝箱。</p>
+          <div id="dungeon-list"></div>
+          <button id="btn-dungeon-close" class="btn" type="button">关闭</button>
+        </div>
+      </div>
+
+      <section id="battle-screen" class="screen hidden">
+        <header id="hud" class="hud">
+          <div class="hud-wave">
+            <span id="hud-wave" class="hud-v">第1/10波</span>
+            <i class="hud-wave-track"><b id="hud-wave-fill"></b></i>
+          </div>
+          <div class="hud-stat hud-grain"><span class="hud-k">军粮</span><span id="hud-gold" class="hud-v">0</span></div>
+          <button id="btn-perks" class="hud-btn perk-badge" type="button">词条 ×0</button>
+          <button id="btn-speed" class="hud-btn" type="button">1x</button>
+          <button id="btn-pause" class="hud-btn" type="button">暂停</button>
+          <div class="audio-toggles hud-audio" role="group" aria-label="声音">
+            <button class="audio-toggle" data-audio="bgm" type="button" aria-pressed="true">乐</button>
+            <button class="audio-toggle" data-audio="sfx" type="button" aria-pressed="true">音</button>
+          </div>
+        </header>
+
+        <div id="boss-bar" class="boss-bar hidden">
+          <span id="boss-name">武将</span>
+          <div class="boss-track"><i id="boss-fill"></i></div>
+        </div>
+        <div id="boss-banner" class="boss-banner hidden">⚠️ 敌将压境</div>
+        <button id="btn-crossbow" class="crossbow-btn" type="button">
+          <strong>连弩箭塔</strong>
+          <small id="crossbow-cd">0/3波</small>
+          <em id="crossbow-ad">看广告即发</em>
+        </button>
+        <div id="synergy-hud" class="synergy-hud hidden" aria-label="阵格"></div>
+        <div id="perk-bar" class="perk-bar hidden" aria-label="已选词条"></div>
+
+        <div id="battlefield" class="battlefield">
+          <canvas id="game-canvas"></canvas>
+          <div id="kill-streak" class="kill-streak hidden" aria-live="polite">连斩 ×0</div>
+          <div id="battle-hint" class="battle-hint hidden"></div>
+          <aside id="battle-hero-panel" class="battle-hero-panel hidden" aria-live="polite">
+            <img id="battle-hero-art" alt="" />
+            <strong id="battle-hero-name"></strong>
+            <span id="battle-hero-meta"></span>
+            <span id="battle-hero-hp"></span>
+          </aside>
+        </div>
+
+        <footer id="dock" class="dock battle-dock">
+          <div id="summon-tile-badge" class="summon-tile-badge">再召唤 5 次开新格</div>
+          <div class="auto-row">
+            <button id="btn-auto-merge" class="dock-btn auto-dock" type="button">自动合成</button>
+            <button id="btn-auto-summon" class="dock-btn auto-dock" type="button">自动召唤</button>
+          </div>
+          <button id="btn-summon" class="dock-btn summon-dock" type="button">
+            <span>随机召唤</span>
+            <small id="dock-summon-cost">军粮 16</small>
+          </button>
+        </footer>
+
+        <div id="wall-bar" class="wall-bar" aria-label="城墙生命">
+          <div class="wall-bar-track">
+            <i id="wall-bar-fill"></i>
+            <b id="wall-bar-text">城墙 1000/1000</b>
+          </div>
+          <div id="wall-bar-pops" class="wall-bar-pops" aria-hidden="true"></div>
+        </div>
+        <div id="stage-guide" class="stage-guide hidden" aria-live="polite">
+          <i id="stage-guide-hand" class="stage-guide-hand" aria-hidden="true">👆</i>
+          <p id="stage-guide-tip">先点随机召唤，召出将士。</p>
+        </div>
+
+        <div id="perk-modal" class="modal hidden">
+          <div class="modal-card ribbon-blue">
+            <h2>本局词条 / 羁绊</h2>
+            <div id="perk-modal-synergy" class="perk-owned"></div>
+            <div id="perk-modal-list" class="perk-owned"></div>
+            <button id="btn-perk-close" class="btn btn-primary" type="button">关闭</button>
+          </div>
+        </div>
+
+        <div id="pause-modal" class="modal hidden">
+          <div class="modal-card ribbon-blue">
+            <h2>鸣金暂停</h2>
+            <p>战鼓暂歇，可继续守城或退回营寨。</p>
+            <div id="pause-perks" class="perk-owned"></div>
+            <button id="btn-resume" class="btn btn-primary" type="button">继续作战</button>
+            <div class="audio-toggles pause-audio" role="group" aria-label="声音">
+              <button class="audio-toggle" data-audio="bgm" type="button" aria-pressed="true">乐</button>
+              <button class="audio-toggle" data-audio="sfx" type="button" aria-pressed="true">音</button>
+            </div>
+            <button id="btn-quit" class="btn" type="button">返回营寨</button>
+          </div>
+        </div>
+
+        <div id="pick-modal" class="modal hidden">
+          <div class="modal-card ribbon-blue">
+            <h2>技能词条三选一</h2>
+            <p>择一强化。重复选取可升级叠加，满级后不再出现。</p>
+            <div id="pick-owned" class="perk-owned"></div>
+            <div id="pick-list" class="pick-list"></div>
+            <div class="pick-actions">
+              <button id="btn-pick-all" class="btn btn-gold" type="button">看广告全拿</button>
+              <button id="btn-pick-refresh" class="btn btn-primary" type="button">看广告刷新词条</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="critical-modal" class="modal hidden">
+          <div class="modal-card">
+            <h2>城墙告急</h2>
+            <p>敌军逼近，可看广告清屏回血。</p>
+            <button id="btn-critical-ad" class="btn btn-gold" type="button">看广告清屏回血复活</button>
+            <button id="btn-critical-skip" class="btn" type="button">继续死守</button>
+          </div>
+        </div>
+
+        <div id="loot-modal" class="modal hidden">
+          <div class="modal-card loot-card ribbon-gold">
+            <h2 id="loot-title">开启中</h2>
+            <p class="eyebrow">战利品宝箱</p>
+            <div id="loot-reel" class="loot-reel">军粮</div>
+            <p id="loot-text">宝箱正在转动。</p>
+            <button id="btn-loot-claim" class="btn btn-gold" type="button">领取</button>
+            <button id="btn-loot-double" class="btn btn-gold" type="button">看广告双倍领取</button>
+          </div>
+        </div>
+
+        <div id="result-modal" class="modal hidden">
+          <div class="modal-card">
+            <h2 id="result-title">大捷</h2>
+            <div id="result-stars" class="stars">★★★</div>
+            <p id="result-text"></p>
+            <div id="result-star-chests" class="result-star-chests hidden"></div>
+            <button id="btn-double" class="btn btn-gold hidden" type="button">🎬 看视频双倍钻石</button>
+            <button id="btn-revive" class="btn btn-gold hidden" type="button">看广告清屏回血复活</button>
+            <button id="btn-replay" class="btn btn-primary" type="button">再战此关</button>
+            <button id="btn-next" class="btn" type="button">下一关</button>
+            <button id="btn-home" class="btn" type="button">返回营寨</button>
+            <div id="defeat-panel" class="defeat-panel hidden">
+              <p id="defeat-wave" class="defeat-stat">到达波次</p>
+              <p id="defeat-boss" class="defeat-stat">敌将剩余</p>
+              <p id="defeat-tip" class="defeat-tip">将士星级不足，升星后更容易守住！</p>
+              <button id="btn-upgrade-retry" class="btn btn-primary defeat-primary" type="button">强化英雄再战</button>
+              <button id="btn-defeat-cards" class="btn btn-gold" type="button">看视频领星卡</button>
+              <button id="btn-defeat-retry" class="btn" type="button">直接重试</button>
+              <button id="btn-defeat-home" class="btn" type="button">返回</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="prep-modal" class="modal hidden">
+        <div class="modal-card">
+          <h2 id="prep-title">出战</h2>
+          <p id="prep-text"></p>
+          <button id="btn-fight" class="btn btn-primary" type="button">直接出战</button>
+          <button id="btn-prep-cancel" class="btn" type="button">返回</button>
+        </div>
+      </div>
+
+      <div id="checkin-modal" class="modal hidden">
+        <div class="modal-card ribbon-gold">
+          <h2>七日签到</h2>
+          <p id="checkin-text">今日可领钻石与星级卡。</p>
+          <div id="checkin-board" class="checkin-board"></div>
+          <button id="btn-checkin" class="btn btn-gold" type="button">领取</button>
+          <button id="btn-checkin-ad" class="btn btn-gold" type="button">看视频翻倍</button>
+          <button id="btn-checkin-close" class="btn" type="button">关闭</button>
+        </div>
+      </div>
+
+      <div id="offline-modal" class="modal hidden">
+        <div class="modal-card ribbon-gold">
+          <h2>离线挂机收益</h2>
+          <p id="offline-text">离开期间积攒了钻石与星级卡。</p>
+          <div id="offline-drops" class="star-card-drops"></div>
+          <button id="btn-offline-claim" class="btn btn-gold" type="button">领取</button>
+          <button id="btn-offline-ad" class="btn btn-gold" type="button">看视频翻倍</button>
+        </div>
+      </div>
+
+      <div id="endless-modal" class="modal hidden">
+        <div class="modal-card ribbon-blue">
+          <h2>无尽模式</h2>
+          <p id="endless-text">通关第10关后开启。敌军一波强过一波，记录最高波次。</p>
+          <p id="endless-best">最高波次 0</p>
+          <button id="btn-endless-start" class="btn btn-primary" type="button">开始无尽</button>
+          <button id="btn-endless-close" class="btn" type="button">关闭</button>
+        </div>
+      </div>
+
+      <div id="rank-modal" class="modal hidden">
+        <div class="modal-card ribbon-gold">
+          <h2>无尽排行榜</h2>
+          <div class="rank-tabs">
+            <button class="chip on" data-rank-tab="local" type="button">本地</button>
+            <button class="chip" data-rank-tab="friends" type="button">好友</button>
+          </div>
+          <p id="rank-note" class="rank-note">本地最高波次。</p>
+          <div id="rank-list" class="rank-list"></div>
+          <canvas id="rank-open-canvas" class="rank-open-canvas hidden" width="300" height="220"></canvas>
+          <button id="btn-rank-close" class="btn" type="button">关闭</button>
+        </div>
+      </div>
+
+      <div id="daily-boss-modal" class="modal hidden">
+        <div class="modal-card ribbon-gold">
+          <h2>每日Boss挑战</h2>
+          <p id="daily-boss-text">今日敌将轮换，按伤害领取奖励。</p>
+          <div id="daily-boss-tiers" class="daily-boss-tiers"></div>
+          <button id="btn-daily-boss-start" class="btn btn-primary" type="button">开始挑战</button>
+          <button id="btn-daily-boss-ad" class="btn btn-gold hidden" type="button">看视频加 1 次</button>
+          <button id="btn-daily-boss-close" class="btn" type="button">关闭</button>
+        </div>
+      </div>
+
+      <div id="mech-modal" class="modal hidden">
+        <div class="modal-card ribbon-green">
+          <h2>城防机关</h2>
+          <p>震地滚木、连弩箭塔、八卦护盾可耗钻石升级，也可看广告领取机关零件。</p>
+          <div id="mech-list"></div>
+          <button id="btn-mech-close" class="btn" type="button">关闭</button>
+        </div>
+      </div>
+
+      <div id="milestone-modal" class="modal hidden">
+        <div class="modal-card ribbon-gold">
+          <h2>领新将</h2>
+          <p id="milestone-modal-text">10 / 20 / 40 / 80… 关解锁新将。</p>
+          <div id="milestone-modal-list" class="chest-row"></div>
+          <button id="btn-milestone-close" class="btn" type="button">关闭</button>
+        </div>
+      </div>
+
+      <div id="star-card-modal" class="modal hidden">
+        <div class="modal-card star-card-reveal ribbon-gold">
+          <button class="star-card-close" id="btn-star-card-dismiss" type="button" aria-label="关闭">×</button>
+          <h2 id="star-card-title">宝箱开启</h2>
+          <em id="star-card-badge" class="star-card-badge">1星星级卡</em>
+          <div id="star-card-hint" class="star-card-hint">观看视频可获得高等级星卡 · 必中 3★+ 星卡×1，随机概率多得</div>
+          <div id="star-card-lucky" class="star-card-lucky hidden">双倍好运降临！</div>
+          <div id="star-card-drops" class="star-card-drops"></div>
+          <p id="star-card-text">开启后可直接领取，或看视频获得双倍好运。</p>
+          <div id="star-card-actions" class="star-card-actions">
+            <button id="btn-star-card-claim" class="btn" type="button">直接领取</button>
+            <button id="btn-star-card-ad" class="btn btn-gold star-card-ad" type="button">🎬 观看视频可获得高等级星卡</button>
+          </div>
+          <button id="btn-star-card-close" class="btn btn-gold hidden" type="button">收下</button>
+        </div>
+      </div>
+
+      <div id="dungeon-bracket-modal" class="modal hidden">
+        <div class="modal-card ribbon-gold">
+          <h2 id="dungeon-bracket-title">阶梯通关大宝箱</h2>
+          <p id="dungeon-bracket-text">通关本阶梯后可领取钻石与升星卡。</p>
+          <div id="dungeon-bracket-drops" class="star-card-drops"></div>
+          <button id="btn-dungeon-bracket-claim" class="btn" type="button">直接领取</button>
+          <button id="btn-dungeon-bracket-ad" class="btn btn-gold" type="button">看广告双倍领取</button>
+          <button id="btn-dungeon-bracket-close" class="btn" type="button">关闭</button>
+        </div>
+      </div>
+
+      <div id="card-synth-modal" class="modal hidden">
+        <div class="modal-card ribbon-gold card-synth-card">
+          <button class="star-card-close" id="btn-card-synth-close" type="button" aria-label="关闭">×</button>
+          <h2>卡牌合成</h2>
+          <p class="eyebrow">3 张低一级卡合成 1 张更高一级卡</p>
+          <p class="card-synth-gate" id="card-synth-gate">需 3 位武将达 3★ 解锁 4星星级卡 (当前 0/3)</p>
+          <div class="card-synth-balances" id="card-synth-balances"></div>
+          <div id="card-synth-recipes"></div>
+        </div>
+      </div>
+
+      <div id="hero-chest-modal" class="modal hidden">
+        <div class="modal-card chest-reveal-card ribbon-gold">
+          <h2 id="hero-chest-title">开启中</h2>
+          <p class="eyebrow">将士宝箱</p>
+          <div id="hero-chest-anim" class="hero-chest-anim">宝箱</div>
+          <p id="hero-chest-text">宝箱正在开启。</p>
+          <button id="btn-hero-chest-close" class="btn btn-gold" type="button">收下</button>
+        </div>
+      </div>
+
+      <div id="friend-gift-modal" class="modal hidden">
+        <div class="modal-card ribbon-gold friend-gift-card">
+          <button class="star-card-close" id="btn-friend-gift-close" type="button" aria-label="关闭">×</button>
+          <h2>好友赠礼</h2>
+          <div class="friend-gift-tabs" role="tablist">
+            <button class="friend-gift-tab active" data-gift-tab="send" type="button">我要赠送</button>
+            <button class="friend-gift-tab" data-gift-tab="claim" type="button">领取赠礼</button>
+          </div>
+          <p class="friend-gift-limits" id="friend-gift-limits"></p>
+          <div id="friend-gift-send">
+            <p class="friend-gift-gate" id="friend-gift-gate"></p>
+            <div class="friend-gift-items" id="friend-gift-items">
+              <button class="friend-gift-item active" data-gift-item="diamond" type="button">💎 钻石</button>
+              <button class="friend-gift-item" data-gift-item="card1" type="button">1星星级卡</button>
+              <button class="friend-gift-item" data-gift-item="card2" type="button">2星星级卡</button>
+            </div>
+            <div class="friend-gift-amount">
+              <button type="button" data-gift-step="-1" aria-label="减少">−</button>
+              <input id="friend-gift-amount" type="number" min="1" max="200" value="20" inputmode="numeric" />
+              <button type="button" data-gift-step="1" aria-label="增加">+</button>
+            </div>
+            <p class="friend-gift-balance" id="friend-gift-balance"></p>
+            <button id="btn-friend-gift-send" class="btn btn-gold" type="button">🎬 看视频生成赠礼口令</button>
+            <div id="friend-gift-code-box" class="friend-gift-code-box hidden">
+              <small>一次性赠礼口令，请复制给好友</small>
+              <code id="friend-gift-code"></code>
+              <button id="btn-friend-gift-copy" class="btn" type="button">复制口令</button>
+            </div>
+          </div>
+          <div id="friend-gift-claim" class="hidden">
+            <p>粘贴好友赠礼口令。领取成功后获得原数量，并额外获得 20 钻石。</p>
+            <textarea id="friend-gift-paste" rows="3" placeholder="粘贴 WH1- 开头的赠礼口令"></textarea>
+            <button id="btn-friend-gift-claim" class="btn btn-gold" type="button">🎬 看视频领取赠礼</button>
+          </div>
+          <p class="friend-gift-status" id="friend-gift-status"></p>
+        </div>
+      </div>
+
+      <div id="ad-modal" class="modal hidden">
+        <div class="modal-card ad-card ribbon-gold">
+          <h2>看广告领取</h2>
+          <p class="eyebrow">模拟激励视频</p>
+          <p id="ad-reward-text">观看完整广告后即可领取奖励。</p>
+          <div class="ad-screen">广告播放中</div>
+          <p id="ad-count">3</p>
+          <button id="btn-ad-claim" class="btn btn-gold" type="button" disabled>看广告领取</button>
+          <button id="btn-ad-close" class="btn" type="button">关闭</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
