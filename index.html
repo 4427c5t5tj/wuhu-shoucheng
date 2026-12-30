@@ -13,6 +13,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="theme-color" content="#7ed4ff" />
     <meta name="format-detection" content="telephone=no" />
+    <meta name="wuhu-build" content="fix10-cultivate-power" />
     <title>五虎守城</title>
     <link rel="preload" href="./fonts/zcool-kuaile.woff2" as="font" type="font/woff2" crossorigin />
     <style>
@@ -28,8 +29,8 @@
       #app.ready { visibility: visible; }
     </style>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231a120c'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' fill='%23d4a24a'%3E将%3C/text%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-CKnh7Idv.js?v=1798655719519"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BXcby8iG.css?v=1798655719519">
+    <script type="module" crossorigin src="./assets/index-DbhdVbjm.js?v=1798668095755"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BNG0ydTY.css?v=1798668095755">
   </head>
   <body>
     <div id="app">
@@ -92,12 +93,6 @@
           <div id="kill-streak" class="kill-streak hidden" aria-live="polite">连斩 ×0</div>
           <div id="battle-hint" class="battle-hint hidden"></div>
           <div id="wave-call" class="wave-call hidden" aria-live="polite"></div>
-          <aside id="battle-hero-panel" class="battle-hero-panel hidden" aria-live="polite">
-            <img id="battle-hero-art" alt="" />
-            <strong id="battle-hero-name"></strong>
-            <span id="battle-hero-meta"></span>
-            <span id="battle-hero-hp"></span>
-          </aside>
           <div id="wall-bar" class="wall-bar" aria-label="城墙生命">
             <div class="wall-bar-track">
               <i id="wall-bar-fill"></i>
@@ -115,7 +110,6 @@
               <path d="M13 22h6l-1.2 4h-3.6z" fill="currentColor"/>
             </svg>
             <b class="crossbow-label">弩</b>
-            <em id="crossbow-ad" class="crossbow-ad-badge hidden">广</em>
           </button>
         </div>
 
@@ -123,9 +117,8 @@
           <button id="btn-summon" class="dock-btn summon-dock" type="button">
             <span data-text="召唤">召唤</span>
             <small id="dock-summon-cost"><i class="grain-ico" aria-hidden="true"></i><b id="dock-summon-grain">70/16</b></small>
-            <i id="summon-tile-badge" class="summon-tile-badge">7/15</i>
           </button>
-          <p id="summon-full-hint" class="summon-full-hint hidden">阵格已满，拖动同星英雄合成</p>
+          <p id="summon-full-pop" class="summon-full-pop hidden" aria-live="polite">阵格已满，拖动同星英雄合成</p>
         </footer>
 
         <div id="stage-guide" class="stage-guide hidden" aria-live="polite">
@@ -148,6 +141,7 @@
 
         <div id="pick-modal" class="modal hidden">
           <div class="modal-card ribbon-blue">
+            <button id="btn-pick-close" class="hero-popover-close pick-close" type="button" aria-label="关闭">×</button>
             <h2>选一个强化</h2>
             <div id="pick-owned" class="perk-owned hidden"></div>
             <div id="pick-list" class="pick-list"></div>
@@ -187,8 +181,8 @@
             <button id="btn-next" class="btn btn-primary" type="button">下一关</button>
             <button id="btn-double" class="btn btn-gold hidden" type="button">双倍钻石</button>
             <button id="btn-revive" class="btn btn-gold hidden" type="button">看广告复活</button>
-            <button id="btn-replay" class="result-link" type="button">再战</button>
-            <button id="btn-home" class="result-link" type="button">返回</button>
+            <button id="btn-replay" class="btn result-secondary" data-ui="secondary" type="button">扫荡</button>
+            <button id="btn-home" class="btn result-secondary" data-ui="secondary" type="button">返回</button>
             <div id="defeat-panel" class="defeat-panel hidden">
               <p id="defeat-wave" class="defeat-stat">到达第1波</p>
               <p id="defeat-boss" class="defeat-stat hidden"></p>
@@ -428,6 +422,19 @@
           <button id="btn-card-shop-close" class="modal-x" type="button" aria-label="关闭">×</button>
           <h2>卡铺</h2>
           <div id="card-shop-packs" class="card-shop-packs"></div>
+        </div>
+      </div>
+
+      <div id="sweep-modal" class="modal hidden">
+        <div class="modal-card sweep-card ribbon-gold">
+          <h2>扫荡</h2>
+          <p id="sweep-text">三星关卡可立即领取通关奖励</p>
+          <div id="sweep-actions" class="sweep-actions">
+            <button id="btn-sweep-ad" class="btn btn-gold" data-ui="ad" type="button">▶ 看视频扫荡</button>
+            <button id="btn-sweep-diamond" class="btn" data-ui="secondary" type="button">💎20 扫荡</button>
+          </div>
+          <p id="sweep-result" class="sweep-result hidden"></p>
+          <button id="btn-sweep-close" class="btn" data-ui="secondary" type="button">关闭</button>
         </div>
       </div>
 
