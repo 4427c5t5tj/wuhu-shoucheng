@@ -14,15 +14,8 @@
     <meta name="theme-color" content="#1b2744" />
     <meta name="format-detection" content="telephone=no" />
     <title>五虎守城</title>
-    <link rel="preload" href="./fonts/AlimamaFangYuanTiVF-Thin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/zcool-kuaile.woff2" as="font" type="font/woff2" crossorigin />
     <style>
-      @font-face {
-        font-family: "Alimama FangYuanTi";
-        src: url("./fonts/AlimamaFangYuanTiVF-Thin.woff2") format("woff2");
-        font-weight: 200 700;
-        font-style: normal;
-        font-display: swap;
-      }
       @font-face {
         font-family: "ZCOOL KuaiLe";
         src: url("./fonts/zcool-kuaile.woff2") format("woff2");
@@ -35,8 +28,8 @@
       #app.ready { visibility: visible; }
     </style>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231a120c'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' fill='%23d4a24a'%3E将%3C/text%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-C7x4N-uo.js?v=1798631591043"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-EzklnLDE.css?v=1798631591043">
+    <script type="module" crossorigin src="./assets/index-CiIdTLJl.js?v=1798632665983"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DyaNXNQL.css?v=1798632665983">
   </head>
   <body>
     <div id="app">
@@ -81,24 +74,21 @@
         <header id="hud" class="hud">
           <div class="hud-wave">
             <span id="hud-wave" class="hud-v">第1/10波</span>
-            <i class="hud-wave-track"><b id="hud-wave-fill"></b></i>
           </div>
           <button id="btn-speed" class="hud-btn" type="button" aria-label="战斗速度"><span class="speed-ico">▶▶</span><small id="hud-speed-n">1</small></button>
-          <button id="btn-pause" class="hud-btn" type="button" aria-label="暂停">停</button>
-          <button id="btn-battle-settings" class="hud-btn" type="button" aria-label="设置">设</button>
+          <button id="btn-pause" class="hud-btn" type="button" aria-label="暂停"><i class="pause-ico" aria-hidden="true"></i></button>
         </header>
-
-        <div id="boss-bar" class="boss-bar hidden">
-          <span id="boss-name">武将</span>
-          <div class="boss-track"><i id="boss-fill"></i></div>
-        </div>
-        <div id="boss-banner" class="boss-banner hidden">⚠️ 敌将压境</div>
-        <div id="synergy-hud" class="synergy-hud hidden" aria-label="阵格与羁绊"></div>
-        <div id="bond-tip" class="bond-tip hidden" role="status"></div>
-        <div id="perk-bar" class="perk-bar hidden" aria-label="已选词条"></div>
 
         <div id="battlefield" class="battlefield">
           <canvas id="game-canvas"></canvas>
+          <div id="boss-bar" class="boss-bar hidden">
+            <span id="boss-name">武将</span>
+            <div class="boss-track"><i id="boss-fill"></i></div>
+          </div>
+          <div id="boss-banner" class="boss-banner hidden">⚠️ 敌将压境</div>
+          <div id="synergy-hud" class="synergy-hud hidden" aria-label="阵格与羁绊"></div>
+          <div id="bond-tip" class="bond-tip hidden" role="status"></div>
+          <div id="perk-bar" class="perk-bar hidden" aria-label="已选词条"></div>
           <div id="kill-streak" class="kill-streak hidden" aria-live="polite">连斩 ×0</div>
           <div id="battle-hint" class="battle-hint hidden"></div>
           <aside id="battle-hero-panel" class="battle-hero-panel hidden" aria-live="polite">
@@ -107,39 +97,27 @@
             <span id="battle-hero-meta"></span>
             <span id="battle-hero-hp"></span>
           </aside>
-        </div>
-
-        <div id="wall-bar" class="wall-bar" aria-label="城墙生命">
-          <i class="wall-gate" aria-hidden="true"></i>
-          <div class="wall-bar-track">
-            <i id="wall-bar-fill"></i>
+          <div id="wall-bar" class="wall-bar" aria-label="城墙生命">
+            <div class="wall-bar-track">
+              <i id="wall-bar-fill"></i>
+            </div>
             <b id="wall-bar-text">1000/1000</b>
+            <div id="wall-bar-pops" class="wall-bar-pops" aria-hidden="true"></div>
           </div>
-          <div id="wall-bar-pops" class="wall-bar-pops" aria-hidden="true"></div>
+          <button id="btn-crossbow" class="crossbow-btn charging" type="button" aria-label="连弩箭塔">
+            <i class="crossbow-shine" aria-hidden="true"></i>
+            <span class="crossbow-sparkles" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
+            <strong>弩</strong>
+            <em id="crossbow-ad" class="crossbow-ad-badge hidden">广</em>
+          </button>
         </div>
 
         <footer id="dock" class="dock battle-dock">
-          <div id="summon-tile-badge" class="summon-tile-badge">再召唤 5 次开新格</div>
-          <div class="auto-row">
-            <button id="btn-auto-merge" class="dock-btn auto-dock" type="button"><i class="auto-ico" aria-hidden="true">合</i><span>自动合成</span></button>
-            <button id="btn-auto-summon" class="dock-btn auto-dock" type="button"><i class="auto-ico" aria-hidden="true">召</i><span>自动召唤</span></button>
-          </div>
-          <div class="summon-row">
-            <div class="summon-wrap">
-              <button id="btn-summon" class="dock-btn summon-dock" type="button">
-                <span>召唤</span>
-                <small id="dock-summon-cost">16</small>
-              </button>
-            </div>
-            <button id="btn-crossbow" class="crossbow-btn charging" type="button">
-              <i class="crossbow-ring" id="crossbow-ring" aria-hidden="true"></i>
-              <i class="crossbow-shine" aria-hidden="true"></i>
-              <span class="crossbow-sparkles" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
-              <strong>连弩箭塔</strong>
-              <small id="crossbow-cd">0/5波</small>
-              <em id="crossbow-ad">看广告即发（本关剩 1 次）</em>
-            </button>
-          </div>
+          <button id="btn-summon" class="dock-btn summon-dock" type="button">
+            <span data-text="召唤">召唤</span>
+            <small id="dock-summon-cost" data-text="16">16</small>
+            <i id="summon-tile-badge" class="summon-tile-badge">5</i>
+          </button>
         </footer>
 
         <div id="stage-guide" class="stage-guide hidden" aria-live="polite">
