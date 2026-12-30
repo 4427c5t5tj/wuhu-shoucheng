@@ -17,8 +17,8 @@
       #app.ready { visibility: visible; }
     </style>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231a120c'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' fill='%23d4a24a'%3E将%3C/text%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-ByowG7TB.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-jNidnG7j.css">
+    <script type="module" crossorigin src="./assets/index-C_yQa8Jd.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C9zmFBO6.css">
   </head>
   <body>
     <div id="app">
@@ -65,7 +65,6 @@
             <span id="hud-wave" class="hud-v">第1/10波</span>
             <i class="hud-wave-track"><b id="hud-wave-fill"></b></i>
           </div>
-          <div class="hud-stat hud-grain"><span class="hud-k">军粮</span><span id="hud-gold" class="hud-v">0</span></div>
           <button id="btn-perks" class="hud-btn perk-badge" type="button">词条 ×0</button>
           <button id="btn-speed" class="hud-btn" type="button">1x</button>
           <button id="btn-pause" class="hud-btn" type="button">暂停</button>
@@ -80,11 +79,6 @@
           <div class="boss-track"><i id="boss-fill"></i></div>
         </div>
         <div id="boss-banner" class="boss-banner hidden">⚠️ 敌将压境</div>
-        <button id="btn-crossbow" class="crossbow-btn" type="button">
-          <strong>连弩箭塔</strong>
-          <small id="crossbow-cd">0/3波</small>
-          <em id="crossbow-ad">看广告即发</em>
-        </button>
         <div id="synergy-hud" class="synergy-hud hidden" aria-label="阵格"></div>
         <div id="perk-bar" class="perk-bar hidden" aria-label="已选词条"></div>
 
@@ -100,18 +94,6 @@
           </aside>
         </div>
 
-        <footer id="dock" class="dock battle-dock">
-          <div id="summon-tile-badge" class="summon-tile-badge">再召唤 5 次开新格</div>
-          <div class="auto-row">
-            <button id="btn-auto-merge" class="dock-btn auto-dock" type="button">自动合成</button>
-            <button id="btn-auto-summon" class="dock-btn auto-dock" type="button">自动召唤</button>
-          </div>
-          <button id="btn-summon" class="dock-btn summon-dock" type="button">
-            <span>随机召唤</span>
-            <small id="dock-summon-cost">军粮 16</small>
-          </button>
-        </footer>
-
         <div id="wall-bar" class="wall-bar" aria-label="城墙生命">
           <div class="wall-bar-track">
             <i id="wall-bar-fill"></i>
@@ -119,9 +101,32 @@
           </div>
           <div id="wall-bar-pops" class="wall-bar-pops" aria-hidden="true"></div>
         </div>
+
+        <footer id="dock" class="dock battle-dock">
+          <div id="summon-tile-badge" class="summon-tile-badge">再召唤 5 次开新格</div>
+          <div class="auto-row">
+            <button id="btn-auto-merge" class="dock-btn auto-dock" type="button">自动合成</button>
+            <button id="btn-auto-summon" class="dock-btn auto-dock" type="button">自动召唤</button>
+          </div>
+          <div class="summon-row">
+            <button id="btn-summon" class="dock-btn summon-dock" type="button">
+              <span>召唤</span>
+              <small id="dock-summon-cost">军粮 70 ｜ 召唤 16</small>
+            </button>
+            <button id="btn-crossbow" class="crossbow-btn charging" type="button">
+              <i class="crossbow-ring" id="crossbow-ring" aria-hidden="true"></i>
+              <i class="crossbow-shine" aria-hidden="true"></i>
+              <span class="crossbow-sparkles" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
+              <strong>连弩箭塔</strong>
+              <small id="crossbow-cd">0/5波</small>
+              <em id="crossbow-ad">看广告即发（本关剩 1 次）</em>
+            </button>
+          </div>
+        </footer>
+
         <div id="stage-guide" class="stage-guide hidden" aria-live="polite">
           <i id="stage-guide-hand" class="stage-guide-hand" aria-hidden="true">👆</i>
-          <p id="stage-guide-tip">先点随机召唤，召出将士。</p>
+          <p id="stage-guide-tip">先点召唤，召出将士。</p>
         </div>
 
         <div id="perk-modal" class="modal hidden">
