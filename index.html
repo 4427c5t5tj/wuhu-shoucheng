@@ -2,23 +2,34 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
     />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="theme-color" content="#4f7dff" />
+    <meta name="theme-color" content="#1b2744" />
     <meta name="format-detection" content="telephone=no" />
     <title>五虎守城</title>
+    <link rel="preload" href="./fonts/zcool-kuaile.woff2" as="font" type="font/woff2" crossorigin />
     <style>
-      html, body { margin: 0; background: #7ed4ff; }
+      @font-face {
+        font-family: "ZCOOL KuaiLe";
+        src: url("./fonts/zcool-kuaile.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      html, body { margin: 0; background: #1b2744; }
       #app { visibility: hidden; }
       #app.ready { visibility: visible; }
     </style>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231a120c'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' fill='%23d4a24a'%3E将%3C/text%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-C_yQa8Jd.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C9zmFBO6.css">
+    <script type="module" crossorigin src="./assets/index-h_JobJZf.js?v=1798627550474"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DnJUZAn-.css?v=1798627550474">
   </head>
   <body>
     <div id="app">
@@ -65,13 +76,9 @@
             <span id="hud-wave" class="hud-v">第1/10波</span>
             <i class="hud-wave-track"><b id="hud-wave-fill"></b></i>
           </div>
-          <button id="btn-perks" class="hud-btn perk-badge" type="button">词条 ×0</button>
-          <button id="btn-speed" class="hud-btn" type="button">1x</button>
-          <button id="btn-pause" class="hud-btn" type="button">暂停</button>
-          <div class="audio-toggles hud-audio" role="group" aria-label="声音">
-            <button class="audio-toggle" data-audio="bgm" type="button" aria-pressed="true">乐</button>
-            <button class="audio-toggle" data-audio="sfx" type="button" aria-pressed="true">音</button>
-          </div>
+          <button id="btn-speed" class="hud-btn" type="button" aria-label="战斗速度"><span class="speed-ico">▶▶</span><small id="hud-speed-n">1</small></button>
+          <button id="btn-pause" class="hud-btn" type="button" aria-label="暂停">停</button>
+          <button id="btn-battle-settings" class="hud-btn" type="button" aria-label="设置">设</button>
         </header>
 
         <div id="boss-bar" class="boss-bar hidden">
@@ -79,7 +86,8 @@
           <div class="boss-track"><i id="boss-fill"></i></div>
         </div>
         <div id="boss-banner" class="boss-banner hidden">⚠️ 敌将压境</div>
-        <div id="synergy-hud" class="synergy-hud hidden" aria-label="阵格"></div>
+        <div id="synergy-hud" class="synergy-hud hidden" aria-label="阵格与羁绊"></div>
+        <div id="bond-tip" class="bond-tip hidden" role="status"></div>
         <div id="perk-bar" class="perk-bar hidden" aria-label="已选词条"></div>
 
         <div id="battlefield" class="battlefield">
@@ -95,9 +103,10 @@
         </div>
 
         <div id="wall-bar" class="wall-bar" aria-label="城墙生命">
+          <i class="wall-gate" aria-hidden="true"></i>
           <div class="wall-bar-track">
             <i id="wall-bar-fill"></i>
-            <b id="wall-bar-text">城墙 1000/1000</b>
+            <b id="wall-bar-text">1000/1000</b>
           </div>
           <div id="wall-bar-pops" class="wall-bar-pops" aria-hidden="true"></div>
         </div>
@@ -105,14 +114,17 @@
         <footer id="dock" class="dock battle-dock">
           <div id="summon-tile-badge" class="summon-tile-badge">再召唤 5 次开新格</div>
           <div class="auto-row">
-            <button id="btn-auto-merge" class="dock-btn auto-dock" type="button">自动合成</button>
-            <button id="btn-auto-summon" class="dock-btn auto-dock" type="button">自动召唤</button>
+            <button id="btn-auto-merge" class="dock-btn auto-dock" type="button"><i class="auto-ico" aria-hidden="true">合</i><span>自动合成</span></button>
+            <button id="btn-auto-summon" class="dock-btn auto-dock" type="button"><i class="auto-ico" aria-hidden="true">召</i><span>自动召唤</span></button>
           </div>
           <div class="summon-row">
-            <button id="btn-summon" class="dock-btn summon-dock" type="button">
-              <span>召唤</span>
-              <small id="dock-summon-cost">军粮 70 ｜ 召唤 16</small>
-            </button>
+            <div class="summon-wrap">
+              <b id="summon-short" class="summon-short hidden"></b>
+              <button id="btn-summon" class="dock-btn summon-dock" type="button">
+                <span>召唤</span>
+                <small id="dock-summon-cost">16</small>
+              </button>
+            </div>
             <button id="btn-crossbow" class="crossbow-btn charging" type="button">
               <i class="crossbow-ring" id="crossbow-ring" aria-hidden="true"></i>
               <i class="crossbow-shine" aria-hidden="true"></i>
@@ -129,25 +141,18 @@
           <p id="stage-guide-tip">先点召唤，召出将士。</p>
         </div>
 
-        <div id="perk-modal" class="modal hidden">
-          <div class="modal-card ribbon-blue">
-            <h2>本局词条 / 羁绊</h2>
-            <div id="perk-modal-synergy" class="perk-owned"></div>
-            <div id="perk-modal-list" class="perk-owned"></div>
-            <button id="btn-perk-close" class="btn btn-primary" type="button">关闭</button>
-          </div>
-        </div>
-
         <div id="pause-modal" class="modal hidden">
           <div class="modal-card ribbon-blue">
             <h2>鸣金暂停</h2>
             <p>战鼓暂歇，可继续守城或退回营寨。</p>
+            <p class="pause-label">已获词条</p>
             <div id="pause-perks" class="perk-owned"></div>
-            <button id="btn-resume" class="btn btn-primary" type="button">继续作战</button>
-            <div class="audio-toggles pause-audio" role="group" aria-label="声音">
+            <p class="pause-label">设置</p>
+            <div class="audio-toggles pause-audio" role="group" aria-label="声音设置">
               <button class="audio-toggle" data-audio="bgm" type="button" aria-pressed="true">乐</button>
               <button class="audio-toggle" data-audio="sfx" type="button" aria-pressed="true">音</button>
             </div>
+            <button id="btn-resume" class="btn btn-primary" type="button">继续作战</button>
             <button id="btn-quit" class="btn" type="button">返回营寨</button>
           </div>
         </div>
@@ -376,6 +381,51 @@
             <button id="btn-friend-gift-claim" class="btn btn-gold" type="button">🎬 看视频领取赠礼</button>
           </div>
           <p class="friend-gift-status" id="friend-gift-status"></p>
+        </div>
+      </div>
+
+      <section id="cultivate-screen" class="screen cultivate-screen hidden" aria-label="培养">
+        <header class="cultivate-top">
+          <button class="view-back" id="btn-cultivate-back" type="button">← 返回</button>
+          <h2>培养</h2>
+        </header>
+        <div class="cultivate-res" id="cultivate-res"></div>
+        <div class="cultivate-hero" id="cultivate-hero"></div>
+        <div class="cultivate-tabs" role="tablist">
+          <button class="cultivate-tab on" data-cultivate-tab="level" type="button">升级</button>
+          <button class="cultivate-tab" data-cultivate-tab="star" type="button">升星</button>
+        </div>
+        <div class="cultivate-panel" id="cultivate-panel"></div>
+        <div class="cultivate-bottom">
+          <div class="cultivate-roster" id="cultivate-roster"></div>
+          <button class="btn btn-gold" id="btn-team-cultivate" type="button">全队一键培养</button>
+        </div>
+        <div id="cultivate-showcase" class="cultivate-showcase hidden"></div>
+        <p id="cultivate-power-pop" class="cultivate-power-pop hidden"></p>
+      </section>
+
+      <div id="cultivate-confirm" class="modal hidden">
+        <div class="modal-card ribbon-gold">
+          <h2>确认培养</h2>
+          <p class="hero-rules-copy" id="cultivate-confirm-text"></p>
+          <button class="btn btn-gold" id="btn-cultivate-confirm" type="button">确认</button>
+          <button class="btn" id="btn-cultivate-cancel" type="button">取消</button>
+        </div>
+      </div>
+
+      <div id="cultivate-summary" class="modal hidden">
+        <div class="modal-card ribbon-gold">
+          <h2>培养完成</h2>
+          <p class="hero-rules-copy" id="cultivate-summary-text"></p>
+          <button class="btn btn-gold" id="btn-cultivate-summary" type="button">知道了</button>
+        </div>
+      </div>
+
+      <div id="hero-rules-modal" class="modal hidden">
+        <div class="modal-card ribbon-gold">
+          <h2>升星与升级</h2>
+          <p class="hero-rules-copy">点选名册武将，侧边浮出会显示简介、出战与升级。1★升2★需 3 张1星星级卡，2★升3★需 6 张2星星级卡，3★起每升 1 星需 20 张对应星级卡。3★前升级钻石为 10+5×当前等级，3★起从当时的线性费用开始翻倍。出战位已满时可点选一位出战将士替换。</p>
+          <button id="btn-hero-rules-close" class="btn" type="button">知道了</button>
         </div>
       </div>
 
