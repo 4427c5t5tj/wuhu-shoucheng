@@ -29,8 +29,8 @@
       #app.ready { visibility: visible; }
     </style>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231a120c'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' fill='%23d4a24a'%3E将%3C/text%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-Ddrpt9jr.js?v=1798700613825"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CixIWbpl.css?v=1798700613825">
+    <script type="module" crossorigin src="./assets/index-7KzVq6oc.js?v=1798738764724"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bs3Nb4mk.css?v=1798738764724">
   </head>
   <body>
     <div id="app">
@@ -118,12 +118,22 @@
             <span data-text="召唤">召唤</span>
             <small id="dock-summon-cost"><i class="grain-ico" aria-hidden="true"></i><b id="dock-summon-grain">70/16</b></small>
           </button>
+          <button id="btn-dismiss" class="dismiss-dock" type="button" aria-label="遣散英雄">♻</button>
           <p id="summon-full-pop" class="summon-full-pop hidden" aria-live="polite">阵格已满，拖动同星英雄合成</p>
         </footer>
 
         <div id="stage-guide" class="stage-guide hidden" aria-live="polite">
           <i id="stage-guide-hand" class="stage-guide-hand" aria-hidden="true">👆</i>
           <p id="stage-guide-tip">点召唤</p>
+        </div>
+
+        <div id="dismiss-modal" class="modal hidden">
+          <div class="modal-card">
+            <h2>遣散英雄</h2>
+            <p id="dismiss-copy">遣散后返还一半军粮。</p>
+            <button id="btn-dismiss-ok" class="btn btn-primary" type="button">确认遣散</button>
+            <button id="btn-dismiss-cancel" class="btn" type="button">取消</button>
+          </div>
         </div>
 
         <div id="pause-modal" class="modal hidden">
@@ -371,8 +381,15 @@
       </div>
 
       <section id="cultivate-screen" class="screen cultivate-screen hidden" aria-label="培养">
+        <header class="meta-bar" id="cultivate-meta">
+          <div class="res-pill"><i class="res-ico res-diamond" aria-hidden="true">💎</i><span>钻石</span><b id="cultivate-gold">0</b></div>
+          <div class="res-pill"><i class="res-ico res-card" aria-hidden="true">卡</i><span>星级卡</span><b id="cultivate-cards">0</b></div>
+          <div class="audio-toggles" role="group" aria-label="声音">
+            <button class="audio-toggle" data-audio="bgm" type="button" aria-pressed="true" aria-label="音乐"></button>
+            <button class="audio-toggle" data-audio="sfx" type="button" aria-pressed="true" aria-label="音效"></button>
+          </div>
+        </header>
         <header class="cultivate-top">
-          <button class="view-back" id="btn-cultivate-back" type="button">← 返回</button>
           <h2>培养</h2>
         </header>
         <div class="cultivate-res hidden" id="cultivate-res"></div>
