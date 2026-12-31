@@ -13,7 +13,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="theme-color" content="#7ed4ff" />
     <meta name="format-detection" content="telephone=no" />
-    <meta name="wuhu-build" content="fix11-boss-hp" />
+    <meta name="wuhu-build" content="fix14-range-band" />
     <title>五虎守城</title>
     <link rel="preload" href="./fonts/zcool-kuaile.woff2" as="font" type="font/woff2" crossorigin />
     <style>
@@ -29,17 +29,14 @@
       #app.ready { visibility: visible; }
     </style>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231a120c'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' fill='%23d4a24a'%3E将%3C/text%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-Bc4dIcj6.js?v=1798686032892"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BNG0ydTY.css?v=1798686032892">
+    <script type="module" crossorigin src="./assets/index-Ddrpt9jr.js?v=1798700613825"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CixIWbpl.css?v=1798700613825">
   </head>
   <body>
     <div id="app">
       <section id="hub-screen" class="screen">
         <header class="meta-bar" id="meta-bar">
-          <div class="diamond-cluster">
-            <div class="res-pill"><i class="res-ico res-diamond" aria-hidden="true">💎</i><span>钻石</span><b id="meta-gold">0</b></div>
-            <button class="diamond-ad" data-ad-diamond type="button">领钻石</button>
-          </div>
+          <div class="res-pill"><i class="res-ico res-diamond" aria-hidden="true">💎</i><span>钻石</span><b id="meta-gold">0</b></div>
           <div class="res-pill"><i class="res-ico res-card" aria-hidden="true">卡</i><span>星级卡</span><b id="meta-cards">0</b></div>
           <div class="audio-toggles" role="group" aria-label="声音">
             <button class="audio-toggle" data-audio="bgm" type="button" aria-pressed="true" aria-label="音乐"></button>
@@ -57,8 +54,11 @@
         <div id="hub-body" class="hub-body"></div>
         <button id="btn-float-retry" class="float-retry hidden" type="button">再战第1关</button>
         <nav class="tabbar" aria-label="主界面导航">
-          <button class="tab" data-tab="heroes" type="button">将士</button>
-          <button class="tab" data-tab="dungeon" type="button">副本</button>
+          <button class="tab" data-tab="home" type="button"><i class="tab-ico tab-home-ico" aria-hidden="true">城</i><span>首页</span></button>
+          <button class="tab" data-tab="zhao" type="button"><img class="tab-ico" src="./art/zhaoyun.webp" alt="" /><span>主角</span><i class="tab-dot hidden" data-zhao-dot aria-hidden="true"></i></button>
+          <button class="tab" data-tab="heroes" type="button"><i class="tab-ico tab-hero-ico" aria-hidden="true">伍</i><span>将士</span></button>
+          <button class="tab" data-tab="cultivate" type="button"><i class="tab-ico tab-cult-ico" aria-hidden="true">升</i><span>培养</span></button>
+          <button class="tab" data-tab="dungeon" type="button"><i class="tab-ico tab-dung-ico" aria-hidden="true">塔</i><span>副本</span></button>
         </nav>
       </section>
 
@@ -427,6 +427,7 @@
 
       <div id="sweep-modal" class="modal hidden">
         <div class="modal-card sweep-card ribbon-gold">
+          <button id="btn-sweep-close" class="modal-x" type="button" aria-label="关闭">×</button>
           <h2>扫荡</h2>
           <p id="sweep-text">三星关卡可立即领取通关奖励</p>
           <div id="sweep-actions" class="sweep-actions">
@@ -434,7 +435,14 @@
             <button id="btn-sweep-diamond" class="btn" data-ui="secondary" type="button">💎20 扫荡</button>
           </div>
           <p id="sweep-result" class="sweep-result hidden"></p>
-          <button id="btn-sweep-close" class="btn" data-ui="secondary" type="button">关闭</button>
+        </div>
+      </div>
+
+      <div id="zhao-modal" class="modal hidden">
+        <div class="modal-card ribbon-gold zhao-modal-card">
+          <button id="btn-zhao-modal-close" class="modal-x" type="button" aria-label="关闭">×</button>
+          <h2 id="zhao-modal-title">装备</h2>
+          <div id="zhao-modal-body"></div>
         </div>
       </div>
 
