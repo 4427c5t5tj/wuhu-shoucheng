@@ -29,8 +29,8 @@
       #app.ready { visibility: visible; }
     </style>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231a120c'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' fill='%23d4a24a'%3E将%3C/text%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-DGL4t-hk.js?v=1798797640820"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bs3Nb4mk.css?v=1798797640820">
+    <script type="module" crossorigin src="./assets/index-DgVIrR1J.js?v=1798817399925"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CUNLWVIE.css?v=1798817399925">
   </head>
   <body>
     <div id="app">
@@ -58,7 +58,7 @@
           <button class="tab" data-tab="zhao" type="button"><img class="tab-ico" src="./art/zhaoyun.webp" alt="" /><span>主角</span><i class="tab-dot hidden" data-zhao-dot aria-hidden="true"></i></button>
           <button class="tab" data-tab="heroes" type="button"><i class="tab-ico tab-hero-ico" aria-hidden="true">伍</i><span>将士</span></button>
           <button class="tab" data-tab="cultivate" type="button"><i class="tab-ico tab-cult-ico" aria-hidden="true">升</i><span>培养</span></button>
-          <button class="tab" data-tab="dungeon" type="button"><i class="tab-ico tab-dung-ico" aria-hidden="true">塔</i><span>副本</span></button>
+          <button class="tab tab-sortie" data-tab="sortie" type="button" aria-label="出征"><i class="tab-ico tab-sortie-ico" aria-hidden="true">征</i><span>出征</span></button>
         </nav>
       </section>
 
@@ -78,6 +78,7 @@
           </div>
           <button id="btn-speed" class="hud-btn" type="button" aria-label="战斗速度"><span id="hud-speed-n">×1</span></button>
           <button id="btn-pause" class="hud-btn" type="button" aria-label="暂停"><i class="pause-ico" aria-hidden="true"></i></button>
+          <button id="btn-quit-run" class="hud-btn" type="button" aria-label="退出本局">退</button>
         </header>
 
         <div id="battlefield" class="battlefield">
@@ -114,9 +115,21 @@
         </div>
 
         <footer id="dock" class="dock battle-dock">
+          <button id="btn-auto-merge" class="auto-toggle locked" type="button" aria-label="自动合成" aria-pressed="false">
+            <b>合</b>
+            <small>AUTO</small>
+            <i class="auto-ad-badge" aria-hidden="true">▶</i>
+            <i class="auto-on-dot hidden" aria-hidden="true"></i>
+          </button>
           <button id="btn-summon" class="dock-btn summon-dock" type="button">
             <span data-text="召唤">召唤</span>
             <small id="dock-summon-cost"><i class="grain-ico" aria-hidden="true"></i><b id="dock-summon-grain">70/16</b></small>
+          </button>
+          <button id="btn-auto-summon" class="auto-toggle locked" type="button" aria-label="自动召唤" aria-pressed="false">
+            <b>召</b>
+            <small>AUTO</small>
+            <i class="auto-ad-badge" aria-hidden="true">▶</i>
+            <i class="auto-on-dot hidden" aria-hidden="true"></i>
           </button>
           <button id="btn-dismiss" class="dismiss-dock" type="button" aria-label="遣散英雄">♻</button>
           <p id="summon-full-pop" class="summon-full-pop hidden" aria-live="polite">阵格已满，拖动同星英雄合成</p>
@@ -133,6 +146,15 @@
             <p id="dismiss-copy">遣散后返还一半军粮。</p>
             <button id="btn-dismiss-ok" class="btn btn-primary" type="button">确认遣散</button>
             <button id="btn-dismiss-cancel" class="btn" type="button">取消</button>
+          </div>
+        </div>
+
+        <div id="quit-modal" class="modal hidden">
+          <div class="modal-card ribbon-blue">
+            <h2>退出本局</h2>
+            <p>退出后本局进度和奖励不保留，确定退出？</p>
+            <button id="btn-quit-stay" class="btn btn-primary" type="button">继续战斗</button>
+            <button id="btn-quit-confirm" class="btn" type="button">退出</button>
           </div>
         </div>
 
@@ -156,7 +178,6 @@
             <div id="pick-owned" class="perk-owned hidden"></div>
             <div id="pick-list" class="pick-list"></div>
             <div class="pick-actions">
-              <button id="btn-pick-all" class="btn btn-gold" type="button">看广告全拿</button>
               <button id="btn-pick-refresh" class="btn btn-primary" type="button">看广告刷新词条</button>
             </div>
           </div>
@@ -335,7 +356,7 @@
       <div id="hero-chest-modal" class="modal hidden">
         <div class="modal-card chest-reveal-card ribbon-gold">
           <h2 id="hero-chest-title">开启中</h2>
-          <p class="eyebrow">将士宝箱</p>
+          <p class="eyebrow" id="hero-chest-eyebrow">将士宝箱</p>
           <div id="hero-chest-anim" class="hero-chest-anim">宝箱</div>
           <p id="hero-chest-text">宝箱正在开启。</p>
           <button id="btn-hero-chest-close" class="btn btn-gold" type="button">收下</button>
@@ -460,6 +481,33 @@
           <button id="btn-zhao-modal-close" class="modal-x" type="button" aria-label="关闭">×</button>
           <h2 id="zhao-modal-title">装备</h2>
           <div id="zhao-modal-body"></div>
+        </div>
+      </div>
+
+      <div id="zhao-salvage-settings" class="modal hidden">
+        <div class="modal-card ribbon-gold zhao-salvage-card">
+          <h2>一键分解</h2>
+          <p class="zhao-salvage-lead">只分解未穿戴的装备</p>
+          <div id="zhao-salvage-rarities" class="zhao-salvage-rarities"></div>
+          <p id="zhao-salvage-count" class="zhao-salvage-count">将分解 0 件</p>
+          <p id="zhao-salvage-yield" class="zhao-salvage-total">共获得 钻石×0</p>
+          <p id="zhao-salvage-warn" class="zhao-salvage-warn hidden">已勾选紫或橙色装备，请确认</p>
+          <div class="zhao-salvage-actions">
+            <button id="btn-zhao-salvage-cancel" class="btn" data-ui="secondary" type="button">取消</button>
+            <button id="btn-zhao-salvage-ok" class="btn btn-primary" type="button">确定</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="zhao-salvage-reward" class="modal hidden">
+        <div class="modal-card ribbon-gold zhao-salvage-card">
+          <h2>分解获得</h2>
+          <div class="zhao-salvage-reward-row">
+            <i class="reward-ico diamond" aria-hidden="true">💎</i>
+            <b>钻石</b>
+            <span id="zhao-salvage-reward-amount">×0</span>
+          </div>
+          <button id="btn-zhao-salvage-reward-close" class="btn btn-primary" type="button">收下</button>
         </div>
       </div>
 
